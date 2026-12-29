@@ -5,6 +5,14 @@
 
 export type Source = "Flipkart" | "Myntra" | "Meesho" | "Amazon" | "Nykaa";
 
+export const SOURCES: Source[] = [
+  "Flipkart",
+  "Myntra",
+  "Meesho",
+  "Amazon",
+  "Nykaa",
+];
+
 export type Category = {
   slug: string;
   name: string;
