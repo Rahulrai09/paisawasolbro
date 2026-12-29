@@ -3,9 +3,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PlatformPageClient from "@/components/PlatformPageClient";
-import { getProductsBySource, type Source } from "@/lib/data";
-
-const SOURCES: Source[] = ["Flipkart", "Myntra", "Meesho", "Amazon", "Nykaa"];
+import { getProductsBySource, SOURCES } from "@/lib/data";
 
 export function generateStaticParams() {
   return SOURCES.map((s) => ({ source: s.toLowerCase() }));
