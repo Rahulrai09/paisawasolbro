@@ -17,7 +17,7 @@ export default function PrivacyPage() {
             Last updated: {new Date().toLocaleDateString("en-IN")}
           </p>
           <p>
-            Paisawasolbro ("we", "us") respects your privacy. This page
+            Paisawasolbro (&quot;we&quot;, &quot;us&quot;) respects your privacy. This page
             explains what information we collect and how we use it.
           </p>
           <h2 className="font-display text-xl text-paper">
