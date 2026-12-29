@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Category, Product } from "@/lib/data";
 import ProductCard from "./ProductCard";
@@ -14,12 +14,16 @@ export default function CategoryPageClient({
 }) {
   const searchParams = useSearchParams();
   const subFromUrl = searchParams.get("sub");
-  const initial =
+  // The URL is the single source of truth, so nav links work on this page too.
+  const active =
     subFromUrl && category.subcategories.includes(subFromUrl)
       ? subFromUrl
       : "All";
 
-  const [active, setActive] = useState<string>(initial);
+  function selectSub(sub: string) {
+    const query = sub === "All" ? "" : `?sub=${encodeURIComponent(sub)}`;
+    window.history.replaceState(null, "", `/category/${category.slug}${query}`);
+  }
 
   const filtered = useMemo(() => {
     if (active === "All") return products;
@@ -34,7 +38,7 @@ export default function CategoryPageClient({
           return (
             <button
               key={sub}
-              onClick={() => setActive(sub)}
+              onClick={() => selectSub(sub)}
               className={`focus-ring rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-wide transition-all duration-300 ${
                 isActive
                   ? "border-gold bg-gold text-white"

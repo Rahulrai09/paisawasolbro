@@ -228,7 +228,7 @@ export const products: Product[] = [
     categorySlug: "clothing",
     subcategory: "Gym Lowers",
     image:
-      "https://images.unsplash.com/photo-1506629905607-c28b47e8b6c8?q=80&w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?q=80&w=800&auto=format&fit=crop",
     href: "#",
   },
   {

@@ -23,7 +23,7 @@ export default function AboutPage() {
           <p>
             Every product on this site is checked for quality and value
             before it makes the page — no random dropshipping junk, no
-            "trust me bro" picks. If it&apos;s here, it&apos;s because it
+            &quot;trust me bro&quot; picks. If it&apos;s here, it&apos;s because it
             passed the paisa wasool test.
           </p>
           <p>

@@ -11,13 +11,14 @@ export function generateStaticParams() {
   return SOURCES.map((s) => ({ source: s.toLowerCase() }));
 }
 
-export default function PlatformPage({
+export default async function PlatformPage({
   params,
 }: {
-  params: { source: string };
+  params: Promise<{ source: string }>;
 }) {
+  const { source } = await params;
   const match = SOURCES.find(
-    (s) => s.toLowerCase() === params.source.toLowerCase()
+    (s) => s.toLowerCase() === source.toLowerCase()
   );
   if (!match) return notFound();
 

@@ -7,12 +7,13 @@ export const metadata = {
   title: "Search — Paisawasolbro",
 };
 
-export default function SearchPage({
+export default async function SearchPage({
   searchParams,
 }: {
-  searchParams: { q?: string };
+  searchParams: Promise<{ q?: string }>;
 }) {
-  const q = (searchParams.q ?? "").trim().toLowerCase();
+  const { q: query } = await searchParams;
+  const q = (query ?? "").trim().toLowerCase();
 
   const results = q
     ? products.filter(
@@ -32,7 +33,7 @@ export default function SearchPage({
             Search
           </span>
           <h1 className="font-display text-3xl text-paper md:text-5xl">
-            {q ? `RESULTS FOR "${searchParams.q}"` : "SEARCH PAISAWASOLBRO"}
+            {q ? `RESULTS FOR "${query}"` : "SEARCH PAISAWASOLBRO"}
           </h1>
           <p className="mt-2 text-sm text-paper/60">
             {q
