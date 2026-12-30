@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { products, categories } from "@/lib/data";
+import { searchCatalogue } from "@/lib/data";
 import { rupees } from "@/lib/store";
 
 function SearchIcon() {
@@ -27,26 +27,12 @@ export default function SearchBar() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (q.length < 2) return { productMatches: [], categoryMatches: [] };
-
-    const productMatches = products
-      .filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.subcategory.toLowerCase().includes(q)
-      )
-      .slice(0, 6);
-
-    const categoryMatches = categories
-      .filter(
-        (c) =>
-          c.name.toLowerCase().includes(q) ||
-          c.subcategories.some((sub) => sub.toLowerCase().includes(q))
-      )
-      .slice(0, 4);
-
-    return { productMatches, categoryMatches };
+    if (query.trim().length < 2) return { productMatches: [], categoryMatches: [] };
+    const found = searchCatalogue(query);
+    return {
+      productMatches: found.products.slice(0, 6),
+      categoryMatches: found.categories,
+    };
   }, [query]);
 
   const hasResults =
@@ -72,7 +58,7 @@ export default function SearchBar() {
           }}
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 150)}
-          placeholder="Search tees, sneakers, wallets..."
+          placeholder="Search jeans, shirts, cargos..."
           className="w-full rounded-full border border-inkLine bg-ink px-4 py-2.5 pr-11 text-sm text-paper placeholder:text-paper/40 focus-ring"
         />
         <button

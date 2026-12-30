@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Product } from "@/lib/data";
+import { getCategoryBySlug, type Product } from "@/lib/data";
 import { canBuy } from "@/lib/store";
 
 export default function ProductCard({
@@ -67,7 +67,7 @@ export default function ProductCard({
               </Link>
             )}
           </h3>
-          <p className="mt-0.5 text-xs text-paper/50">{product.subcategory}</p>
+          <p className="mt-0.5 text-xs text-paper/50">{getCategoryBySlug(product.categorySlug)?.name}</p>
         </div>
 
         <div className="mt-auto flex items-center justify-between gap-1.5 pt-1 md:gap-2">

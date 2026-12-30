@@ -16,8 +16,13 @@ const nextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "**" }],
   },
   async redirects() {
-    // The old "shop by platform" pages, which search engines may still list.
+    // Pages from before the store, which search engines may still list.
     return [
+      {
+        source: "/category/:old(clothing|footwear|fragrance|accessories)",
+        destination: "/today",
+        permanent: false,
+      },
       { source: "/platform/:path*", destination: "/today", permanent: false },
     ];
   },

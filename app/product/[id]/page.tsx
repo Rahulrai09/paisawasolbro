@@ -57,7 +57,7 @@ export default async function ProductPage({ params }: Props) {
           </div>
           <div className="flex flex-col gap-6">
             <div>
-              <p className="text-sm text-paper/50">{product.subcategory}</p>
+              <p className="text-sm text-paper/50">{category?.name}</p>
               <h1 className="mt-1 font-roman text-3xl font-bold text-paper md:text-4xl">
                 {product.name}
               </h1>

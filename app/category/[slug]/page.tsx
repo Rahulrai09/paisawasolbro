@@ -1,10 +1,8 @@
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import CategoryPageClient from "@/components/CategoryPageClient";
 import CategoryProducts from "@/components/CategoryProducts";
 import {
   categories,
@@ -57,13 +55,7 @@ export default async function CategoryPage({
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
-        {/* The filter reads the URL in the browser, so the fallback is what goes
-            into the page's HTML. It has to be the full list for search engines. */}
-        <Suspense
-          fallback={<CategoryProducts category={category} products={products} />}
-        >
-          <CategoryPageClient category={category} products={products} />
-        </Suspense>
+        <CategoryProducts products={products} />
       </section>
 
       <Footer />

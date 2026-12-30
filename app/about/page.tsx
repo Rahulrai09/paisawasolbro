@@ -18,7 +18,7 @@ export default function AboutPage() {
             good-quality fashion shouldn&apos;t need a big budget.
           </p>
           <p>
-            We pick clothing, footwear, fragrance and accessories we think are
+            We pick jeans, shirts, t-shirts, lowers and cargos we think are
             worth the money, and sell them to you here. Some orders ship from
             us and some ship straight from our suppliers.
           </p>

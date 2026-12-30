@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Paisawasolbro — Fashion That Doesn't Cost Extra",
   description:
-    "Hand-picked budget fashion, footwear, fragrance and accessories, all in one store.",
+    "Hand-picked budget jeans, shirts, t-shirts, lowers and cargos, all in one store.",
 };
 
 export default function RootLayout({

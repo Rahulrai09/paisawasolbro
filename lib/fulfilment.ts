@@ -4,7 +4,7 @@
 // Product id -> supplier who ships it (dropshipping).
 // A product that is not listed here ships from our own stock.
 const SUPPLIERS: Record<string, string> = {
-  // p2: "Supplier name",
+  // p1: "Supplier name",
 };
 
 export function getFulfilment(productId: string) {

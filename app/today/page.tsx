@@ -5,7 +5,7 @@ import TodaysPicks from "@/components/TodaysPicks";
 export const metadata = {
   title: "Today's Picks — Paisawasolbro",
   description:
-    "Today's budget fashion, footwear, fragrance and accessory picks.",
+    "Today's budget picks in jeans, shirts, t-shirts, lowers and cargos.",
 };
 
 export default function TodayPage() {

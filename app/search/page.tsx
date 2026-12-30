@@ -1,4 +1,4 @@
-import { products } from "@/lib/data";
+import { searchCatalogue } from "@/lib/data";
 import ProductCard from "@/components/ProductCard";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -13,15 +13,9 @@ export default async function SearchPage({
   searchParams: Promise<{ q?: string }>;
 }) {
   const { q: query } = await searchParams;
-  const q = (query ?? "").trim().toLowerCase();
+  const q = (query ?? "").trim();
 
-  const results = q
-    ? products.filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.subcategory.toLowerCase().includes(q)
-      )
-    : [];
+  const results = searchCatalogue(q).products;
 
   return (
     <>
