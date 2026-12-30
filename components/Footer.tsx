@@ -132,14 +132,6 @@ export default function Footer() {
                   Contact
                 </Link>
               </li>
-              <li>
-                <a
-                  href="#subscribe"
-                  className="transition-colors hover:text-gold focus-ring"
-                >
-                  Membership
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -170,10 +162,6 @@ export default function Footer() {
 
         <div className="perforated flex flex-col gap-3 border-t border-inkLine py-6 text-xs text-paper/50 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Paisawasolbro. All rights reserved.</p>
-          <p className="max-w-lg md:text-right">
-            Product links go to Flipkart, Myntra, Meesho, Amazon and Nykaa —
-            we may earn a commission on purchases at no extra cost to you.
-          </p>
         </div>
       </div>
     </footer>

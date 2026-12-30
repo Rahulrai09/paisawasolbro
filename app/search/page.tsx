@@ -1,4 +1,4 @@
-import { products } from "@/lib/data";
+import { searchCatalogue } from "@/lib/data";
 import ProductCard from "@/components/ProductCard";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -13,16 +13,9 @@ export default async function SearchPage({
   searchParams: Promise<{ q?: string }>;
 }) {
   const { q: query } = await searchParams;
-  const q = (query ?? "").trim().toLowerCase();
+  const q = (query ?? "").trim();
 
-  const results = q
-    ? products.filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.subcategory.toLowerCase().includes(q) ||
-          p.source.toLowerCase().includes(q)
-      )
-    : [];
+  const results = searchCatalogue(q).products;
 
   return (
     <>
@@ -38,14 +31,14 @@ export default async function SearchPage({
           <p className="mt-2 text-sm text-paper/60">
             {q
               ? `${results.length} match${results.length === 1 ? "" : "es"} found.`
-              : "Type a product, category, or store name in the search bar."}
+              : "Type a product or category in the search bar."}
           </p>
         </div>
 
         {results.length > 0 ? (
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
             {results.map((p) => (
-              <ProductCard key={p.id} product={p} locked={p.exclusive} />
+              <ProductCard key={p.id} product={p} />
             ))}
           </div>
         ) : (

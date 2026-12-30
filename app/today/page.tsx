@@ -5,7 +5,7 @@ import TodaysPicks from "@/components/TodaysPicks";
 export const metadata = {
   title: "Today's Picks — Paisawasolbro",
   description:
-    "Fresh budget fashion finds from Myntra, Flipkart, Amazon, Meesho and Nykaa — updated daily.",
+    "Today's budget picks in jeans, shirts, t-shirts, lowers and cargos.",
 };
 
 export default function TodayPage() {

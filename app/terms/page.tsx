@@ -20,28 +20,13 @@ export default function TermsPage() {
             By using Paisawasolbro, you agree to the following terms.
           </p>
           <h2 className="font-display text-xl text-paper">
-            Affiliate disclosure
+            Orders
           </h2>
           <p>
-            Paisawasolbro is an independent affiliate site. We are not
-            affiliated with, endorsed by, or officially connected to
-            Flipkart, Myntra, Meesho, Amazon or Nykaa. Clicking a product
-            link takes you to the retailer&apos;s own site, where their
-            terms, pricing, and return policy apply — not ours.
-          </p>
-          <h2 className="font-display text-xl text-paper">Membership</h2>
-          <p>
-            The ₹99/month membership unlocks access to exclusive picks
-            posted on this site. Subscriptions renew automatically each
-            month unless cancelled. You can cancel anytime from your
-            account; access continues until the end of the current billing
-            period.
-          </p>
-          <h2 className="font-display text-xl text-paper">No guarantees</h2>
-          <p>
-            We try to keep prices and availability accurate, but retailers
-            change these without notice. Always confirm price, size, and
-            quality details on the retailer&apos;s page before purchasing.
+            Products on this site are sold by Paisawasolbro. Some ship from us
+            and some ship directly from our suppliers. The price and delivery
+            charge you pay are the ones shown at checkout. An item marked
+            &quot;Soon&quot; or &quot;Coming soon&quot; can&apos;t be ordered yet.
           </p>
           <h2 className="font-display text-xl text-paper">Contact</h2>
           <p>

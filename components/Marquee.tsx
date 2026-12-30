@@ -1,10 +1,10 @@
 const ITEMS = [
   "#PAISAWASOOL",
-  "FLIPKART",
-  "MYNTRA",
-  "MEESHO",
-  "AMAZON",
-  "NYKAA",
+  "JEANS",
+  "SHIRTS",
+  "T-SHIRTS",
+  "LOWERS",
+  "CARGOS",
   "#BUDGETFASHION",
   "CHECKED BEFORE POSTED",
 ];

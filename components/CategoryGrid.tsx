@@ -15,11 +15,11 @@ export default function CategoryGrid() {
           </h2>
         </div>
         <p className="eyebrow hidden max-w-xs text-right text-base text-paper/60 md:block">
-          Four verticals today. More join the rack as the brand grows.
+          Five things, done properly.
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
         {categories.map((c, i) => (
           <Link
             key={c.slug}

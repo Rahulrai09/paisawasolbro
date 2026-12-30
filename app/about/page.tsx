@@ -15,21 +15,12 @@ export default function AboutPage() {
         <div className="mt-8 flex flex-col gap-5 text-sm leading-relaxed text-paper/75 md:text-base">
           <p>
             Paisawasolbro started with one simple idea — good-looking,
-            good-quality fashion shouldn&apos;t need a big budget. We spend
-            our time scrolling through Flipkart, Myntra, Meesho, Amazon and
-            Nykaa so you don&apos;t have to, and only post the finds that
-            actually look and feel worth it.
+            good-quality fashion shouldn&apos;t need a big budget.
           </p>
           <p>
-            Every product on this site is checked for quality and value
-            before it makes the page — no random dropshipping junk, no
-            &quot;trust me bro&quot; picks. If it&apos;s here, it&apos;s because it
-            passed the paisa wasool test.
-          </p>
-          <p>
-            We&apos;re an affiliate site — when you buy through our links, we
-            may earn a small commission from the store, at no extra cost to
-            you. That&apos;s what keeps the daily picks coming.
+            We pick jeans, shirts, t-shirts, lowers and cargos we think are
+            worth the money, and sell them to you here. Some orders ship from
+            us and some ship straight from our suppliers.
           </p>
         </div>
       </section>

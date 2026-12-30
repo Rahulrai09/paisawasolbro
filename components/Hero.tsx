@@ -143,8 +143,7 @@ export default function Hero() {
           </p>
           <p className="mb-4 hidden text-xs text-white/85 sm:mb-5 sm:block sm:text-sm">
             Trendy, quality fashion under budget shouldn&apos;t take all day
-            to find. We hunt through Flipkart, Myntra, Meesho, Amazon and
-            Nykaa so you don&apos;t have to — just pick what you like.
+            to find. We pick it, you wear it.
           </p>
           <div className="flex gap-3">
             <button

@@ -24,9 +24,11 @@ export default function PrivacyPage() {
             Information we collect
           </h2>
           <p>
-            If you subscribe to our membership, we collect your name, email
-            or phone number, and payment details (processed securely by our
-            payment partner — we never store your card details ourselves).
+            When you place an order, we collect your name, mobile number,
+            email, delivery address and what you bought. Your cart is kept in
+            your own browser until you order.
+          </p>
+          <p>
             We may also collect basic analytics data like pages visited and
             device type.
           </p>
@@ -34,18 +36,16 @@ export default function PrivacyPage() {
             How we use it
           </h2>
           <p>
-            We use your information to manage your subscription, send
-            updates about new drops, and improve the site. We do not sell
-            your personal information to third parties.
+            We use your information to deliver your orders and improve the
+            site. We do not sell your personal information to third parties.
           </p>
           <h2 className="font-display text-xl text-paper">
-            Affiliate links
+            Who we share it with
           </h2>
           <p>
-            Product links on this site go to Flipkart, Myntra, Meesho,
-            Amazon and Nykaa. We may earn a commission on purchases made
-            through these links, at no extra cost to you. Those platforms
-            have their own privacy policies governing your purchase.
+            To deliver an order, we share your name, address and mobile number
+            with the courier and, when a supplier ships the product, with that
+            supplier.
           </p>
           <h2 className="font-display text-xl text-paper">Contact</h2>
           <p>

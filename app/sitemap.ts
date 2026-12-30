@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { categories, SOURCES } from "@/lib/data";
+import { categories, products } from "@/lib/data";
 import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/today",
     ...categories.map((c) => `/category/${c.slug}`),
-    ...SOURCES.map((s) => `/platform/${s.toLowerCase()}`),
+    ...products.map((p) => `/product/${p.id}`),
     "/about",
     "/contact",
     "/privacy",

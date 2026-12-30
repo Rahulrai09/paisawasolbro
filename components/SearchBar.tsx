@@ -3,7 +3,8 @@
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { products, categories } from "@/lib/data";
+import { searchCatalogue } from "@/lib/data";
+import { rupees } from "@/lib/store";
 
 function SearchIcon() {
   return (
@@ -26,27 +27,12 @@ export default function SearchBar() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (q.length < 2) return { productMatches: [], categoryMatches: [] };
-
-    const productMatches = products
-      .filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.subcategory.toLowerCase().includes(q) ||
-          p.source.toLowerCase().includes(q)
-      )
-      .slice(0, 6);
-
-    const categoryMatches = categories
-      .filter(
-        (c) =>
-          c.name.toLowerCase().includes(q) ||
-          c.subcategories.some((sub) => sub.toLowerCase().includes(q))
-      )
-      .slice(0, 4);
-
-    return { productMatches, categoryMatches };
+    if (query.trim().length < 2) return { productMatches: [], categoryMatches: [] };
+    const found = searchCatalogue(query);
+    return {
+      productMatches: found.products.slice(0, 6),
+      categoryMatches: found.categories,
+    };
   }, [query]);
 
   const hasResults =
@@ -72,7 +58,7 @@ export default function SearchBar() {
           }}
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 150)}
-          placeholder="Search tees, sneakers, Myntra, Nykaa..."
+          placeholder="Search jeans, shirts, cargos..."
           className="w-full rounded-full border border-inkLine bg-ink px-4 py-2.5 pr-11 text-sm text-paper placeholder:text-paper/40 focus-ring"
         />
         <button
@@ -111,16 +97,16 @@ export default function SearchBar() {
                     Products
                   </p>
                   {results.productMatches.map((p) => (
-                    <a
+                    <Link
                       key={p.id}
-                      href={p.href}
+                      href={`/product/${p.id}`}
                       className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm text-paper/85 hover:bg-inkSoft hover:text-gold focus-ring"
                     >
                       <span className="truncate">{p.name}</span>
                       <span className="shrink-0 text-xs text-paper/40">
-                        via {p.source}
+                        {rupees(p.price)}
                       </span>
-                    </a>
+                    </Link>
                   ))}
                 </div>
               )}
