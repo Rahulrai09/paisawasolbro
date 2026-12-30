@@ -38,7 +38,7 @@ export default async function SearchPage({
         {results.length > 0 ? (
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
             {results.map((p) => (
-              <ProductCard key={p.id} product={p} locked={p.exclusive} />
+              <ProductCard key={p.id} product={p} />
             ))}
           </div>
         ) : (

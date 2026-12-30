@@ -3,7 +3,6 @@ import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import CategoryGrid from "@/components/CategoryGrid";
 import TodaysPicks from "@/components/TodaysPicks";
-import ExclusivePicks from "@/components/ExclusivePicks";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -14,7 +13,6 @@ export default function Home() {
       <Marquee />
       <CategoryGrid />
       <TodaysPicks />
-      <ExclusivePicks />
       <Footer />
     </main>
   );

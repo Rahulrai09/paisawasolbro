@@ -18,8 +18,8 @@ show "Soon" and checkout says orders are not open.
 
 Redeploy after changing a Vercel setting.
 
-Previews and local development run in test mode: every product that isn't
-members-only can be bought, and orders are not saved or paid. Set
-`STORE_TEST_MODE=0` to turn test mode off there.
+Previews and local development run in test mode: every product can be
+bought, and orders are not saved or paid. Set `STORE_TEST_MODE=0` to turn test
+mode off there.
 
 Stock is not counted automatically. Remove `forSale` when a product runs out.

@@ -33,15 +33,7 @@ export default function Nav() {
           <SearchBar />
         </div>
 
-        <div className="flex items-center gap-3">
-          <a
-            href="#subscribe"
-            className="price-tag price-tag--gold whitespace-nowrap focus-ring transition-transform hover:-translate-y-0.5 max-md:px-2.5 max-md:text-[0.6rem]"
-          >
-            Unlock ₹99/mo
-          </a>
-          <CartLink />
-        </div>
+        <CartLink />
       </div>
 
       {/* Phones and tablets: search and categories get their own rows */}

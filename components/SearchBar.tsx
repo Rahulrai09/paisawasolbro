@@ -99,11 +99,7 @@ export default function SearchBar() {
                   {results.productMatches.map((p) => (
                     <Link
                       key={p.id}
-                      href={
-                        p.exclusive
-                          ? `/category/${p.categorySlug}`
-                          : `/product/${p.id}`
-                      }
+                      href={`/product/${p.id}`}
                       className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm text-paper/85 hover:bg-inkSoft hover:text-gold focus-ring"
                     >
                       <span className="truncate">{p.name}</span>

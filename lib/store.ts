@@ -12,8 +12,7 @@ export const MAX_QUANTITY = 5;
 export const MAX_CART_LINES = 20;
 
 export function canBuy(product: Product) {
-  // Members-only picks stay locked until membership itself exists.
-  return !product.exclusive && (TEST_MODE || product.forSale === true);
+  return TEST_MODE || product.forSale === true;
 }
 
 export function rupees(amount: number) {

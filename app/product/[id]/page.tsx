@@ -8,27 +8,21 @@ import Nav from "@/components/Nav";
 import { getCategoryBySlug, getProductById, products } from "@/lib/data";
 import { rupees } from "@/lib/store";
 
-// Members-only picks have no page of their own while they are locked.
-const getOpenProduct = (id: string) => {
-  const product = getProductById(id);
-  return product && !product.exclusive ? product : undefined;
-};
-
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return products.filter((p) => !p.exclusive).map((p) => ({ id: p.id }));
+  return products.map((p) => ({ id: p.id }));
 }
 
 type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const product = getOpenProduct((await params).id);
+  const product = getProductById((await params).id);
   return product ? { title: `${product.name} — Paisawasolbro` } : {};
 }
 
 export default async function ProductPage({ params }: Props) {
-  const product = getOpenProduct((await params).id);
+  const product = getProductById((await params).id);
   if (!product) notFound();
   const category = getCategoryBySlug(product.categorySlug);
 

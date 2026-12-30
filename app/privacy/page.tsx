@@ -29,9 +29,6 @@ export default function PrivacyPage() {
             your own browser until you order.
           </p>
           <p>
-            If you subscribe to our membership, we collect your name, email
-            or phone number, and payment details (processed securely by our
-            payment partner — we never store your card details ourselves).
             We may also collect basic analytics data like pages visited and
             device type.
           </p>
@@ -39,10 +36,8 @@ export default function PrivacyPage() {
             How we use it
           </h2>
           <p>
-            We use your information to deliver your orders, manage your
-            subscription, send
-            updates about new drops, and improve the site. We do not sell
-            your personal information to third parties.
+            We use your information to deliver your orders and improve the
+            site. We do not sell your personal information to third parties.
           </p>
           <h2 className="font-display text-xl text-paper">
             Who we share it with

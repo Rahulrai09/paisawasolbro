@@ -132,14 +132,6 @@ export default function Footer() {
                   Contact
                 </Link>
               </li>
-              <li>
-                <a
-                  href="#subscribe"
-                  className="transition-colors hover:text-gold focus-ring"
-                >
-                  Membership
-                </a>
-              </li>
             </ul>
           </div>
 

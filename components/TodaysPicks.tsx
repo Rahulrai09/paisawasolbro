@@ -1,7 +1,7 @@
 import { products } from "@/lib/data";
 import ProductCard from "./ProductCard";
 
-const PICKS = products.filter((p) => !p.exclusive).slice(0, 8);
+const PICKS = products.slice(0, 8);
 
 export default function TodaysPicks() {
   return (

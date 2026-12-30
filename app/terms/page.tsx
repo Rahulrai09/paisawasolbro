@@ -28,14 +28,6 @@ export default function TermsPage() {
             charge you pay are the ones shown at checkout. An item marked
             &quot;Soon&quot; or &quot;Coming soon&quot; can&apos;t be ordered yet.
           </p>
-          <h2 className="font-display text-xl text-paper">Membership</h2>
-          <p>
-            The ₹99/month membership unlocks access to exclusive picks
-            posted on this site. Subscriptions renew automatically each
-            month unless cancelled. You can cancel anytime from your
-            account; access continues until the end of the current billing
-            period.
-          </p>
           <h2 className="font-display text-xl text-paper">Contact</h2>
           <p>
             Questions about these terms? Reach us at{" "}

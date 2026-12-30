@@ -12,7 +12,7 @@ export default function CategoryProducts({ products }: { products: Product[] }) 
   return (
     <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
       {products.map((p) => (
-        <ProductCard key={p.id} product={p} locked={p.exclusive} />
+        <ProductCard key={p.id} product={p} />
       ))}
     </div>
   );

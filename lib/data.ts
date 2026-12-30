@@ -17,7 +17,6 @@ export type Product = {
   mrp: number;
   categorySlug: string;
   image: string;
-  exclusive?: boolean;
   /** Overrides the category's sizes. Use [] for a product with no sizes. */
   sizes?: string[];
   /**
@@ -83,7 +82,6 @@ export const products: Product[] = [
     categorySlug: "cargos",
     image:
       "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop",
-    exclusive: true,
   },
   {
     id: "p7",
@@ -102,7 +100,6 @@ export const products: Product[] = [
     categorySlug: "jeans",
     image:
       "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop",
-    exclusive: true,
   },
   {
     id: "p11",

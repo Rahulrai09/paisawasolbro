@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/today",
     ...categories.map((c) => `/category/${c.slug}`),
-    ...products.filter((p) => !p.exclusive).map((p) => `/product/${p.id}`),
+    ...products.map((p) => `/product/${p.id}`),
     "/about",
     "/contact",
     "/privacy",
