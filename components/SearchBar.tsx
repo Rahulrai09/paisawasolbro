@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { products, categories } from "@/lib/data";
+import { rupees } from "@/lib/store";
 
 function SearchIcon() {
   return (
@@ -33,8 +34,7 @@ export default function SearchBar() {
       .filter(
         (p) =>
           p.name.toLowerCase().includes(q) ||
-          p.subcategory.toLowerCase().includes(q) ||
-          p.source.toLowerCase().includes(q)
+          p.subcategory.toLowerCase().includes(q)
       )
       .slice(0, 6);
 
@@ -72,7 +72,7 @@ export default function SearchBar() {
           }}
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 150)}
-          placeholder="Search tees, sneakers, Myntra, Nykaa..."
+          placeholder="Search tees, sneakers, wallets..."
           className="w-full rounded-full border border-inkLine bg-ink px-4 py-2.5 pr-11 text-sm text-paper placeholder:text-paper/40 focus-ring"
         />
         <button
@@ -111,16 +111,20 @@ export default function SearchBar() {
                     Products
                   </p>
                   {results.productMatches.map((p) => (
-                    <a
+                    <Link
                       key={p.id}
-                      href={p.href}
+                      href={
+                        p.exclusive
+                          ? `/category/${p.categorySlug}`
+                          : `/product/${p.id}`
+                      }
                       className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm text-paper/85 hover:bg-inkSoft hover:text-gold focus-ring"
                     >
                       <span className="truncate">{p.name}</span>
                       <span className="shrink-0 text-xs text-paper/40">
-                        via {p.source}
+                        {rupees(p.price)}
                       </span>
-                    </a>
+                    </Link>
                   ))}
                 </div>
               )}

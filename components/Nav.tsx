@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { categories } from "@/lib/data";
+import CartLink from "./CartLink";
 import SearchBar from "./SearchBar";
 
 export default function Nav() {
@@ -83,12 +84,15 @@ export default function Nav() {
           <SearchBar />
         </div>
 
-        <a
-          href="#subscribe"
-          className="price-tag price-tag--gold focus-ring transition-transform hover:-translate-y-0.5"
-        >
-          Unlock ₹99/mo
-        </a>
+        <div className="flex items-center gap-3">
+          <a
+            href="#subscribe"
+            className="price-tag price-tag--gold whitespace-nowrap focus-ring transition-transform hover:-translate-y-0.5 max-md:px-2.5 max-md:text-[0.6rem]"
+          >
+            Unlock ₹99/mo
+          </a>
+          <CartLink />
+        </div>
       </div>
 
       {/* Search bar - mobile only, desktop version sits inline above */}

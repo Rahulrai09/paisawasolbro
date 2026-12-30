@@ -19,8 +19,7 @@ export default async function SearchPage({
     ? products.filter(
         (p) =>
           p.name.toLowerCase().includes(q) ||
-          p.subcategory.toLowerCase().includes(q) ||
-          p.source.toLowerCase().includes(q)
+          p.subcategory.toLowerCase().includes(q)
       )
     : [];
 
@@ -38,7 +37,7 @@ export default async function SearchPage({
           <p className="mt-2 text-sm text-paper/60">
             {q
               ? `${results.length} match${results.length === 1 ? "" : "es"} found.`
-              : "Type a product, category, or store name in the search bar."}
+              : "Type a product or category in the search bar."}
           </p>
         </div>
 

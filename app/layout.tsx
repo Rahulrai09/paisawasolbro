@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Paisawasolbro — Fashion That Doesn't Cost Extra",
   description:
-    "Hand-picked fashion, fragrance, and accessory finds from Flipkart, Myntra, Meesho, Amazon and Nykaa — curated so you don't have to scroll for hours.",
+    "Hand-picked budget fashion, footwear, fragrance and accessories, all in one store.",
 };
 
 export default function RootLayout({

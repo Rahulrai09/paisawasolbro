@@ -1,17 +1,17 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Product } from "@/lib/data";
+import { canBuy } from "@/lib/store";
 
 export default function ProductCard({
   product,
   locked = false,
-  hideSource = false,
 }: {
   product: Product;
   locked?: boolean;
-  hideSource?: boolean;
 }) {
   return (
-    <div className="group flex flex-col rounded-2xl border border-inkLine bg-ink p-2.5 shadow-lg shadow-black/5 transition-transform duration-300 hover:-translate-y-1">
+    <div className="group relative flex flex-col rounded-2xl border border-inkLine bg-ink p-2.5 shadow-lg shadow-black/5 transition-transform duration-300 hover:-translate-y-1">
       <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-inkSoft">
         <Image
           src={product.image}
@@ -21,12 +21,6 @@ export default function ProductCard({
             locked ? "blur-md scale-105" : ""
           }`}
         />
-        {!hideSource && (
-          <span className="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
-            via {product.source}
-          </span>
-        )}
-
         {locked && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/65 text-center">
             <svg
@@ -61,7 +55,17 @@ export default function ProductCard({
       <div className="flex flex-1 flex-col gap-3 px-2 pb-1 pt-4">
         <div>
           <h3 className="font-roman text-base font-bold text-paper">
-            {product.name}
+            {locked ? (
+              product.name
+            ) : (
+              // The link covers the whole card.
+              <Link
+                href={`/product/${product.id}`}
+                className="after:absolute after:inset-0 after:z-10 after:rounded-2xl focus-ring"
+              >
+                {product.name}
+              </Link>
+            )}
           </h3>
           <p className="mt-0.5 text-xs text-paper/50">{product.subcategory}</p>
         </div>
@@ -104,25 +108,15 @@ export default function ProductCard({
               </svg>
             </a>
           ) : (
-            <a
-              href={product.href}
-              className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-paper px-2.5 py-1.5 text-[0.6rem] font-bold uppercase tracking-wide text-white transition-colors hover:bg-gold focus-ring md:gap-1.5 md:px-4 md:py-2 md:text-xs"
+            <span
+              className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.6rem] font-bold uppercase tracking-wide md:px-4 md:py-2 md:text-xs ${
+                canBuy(product)
+                  ? "bg-paper text-white transition-colors group-hover:bg-gold"
+                  : "bg-inkSoft text-paper/60"
+              }`}
             >
-              Go
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                className="h-2.5 w-2.5 shrink-0 md:h-3 md:w-3"
-              >
-                <path
-                  d="M7 17L17 7M17 7H9M17 7v8"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </a>
+              {canBuy(product) ? "Buy" : "Soon"}
+            </span>
           )}
         </div>
       </div>
